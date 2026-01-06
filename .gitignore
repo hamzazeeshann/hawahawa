@@ -43,3 +43,8 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+# Environment and Firebase config files
+.env
+.env.local
+lib/firebase_options.dart
+refrence/Hamza/lib/hamza_firebase_options.dart

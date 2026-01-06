@@ -29,7 +29,7 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyAXQf_h7DyI2D7illBOARH1Gg3XOcQxq3k',
+    apiKey: 'YOUR_WEB_API_KEY',
     appId: '1:146438217654:web:897b8c08e01842a8b9ab17',
     messagingSenderId: '146438217654',
     projectId: 'qafh-mad-project',
@@ -39,7 +39,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBAV6uutMycjR7iolZFklOM3x51rDt62Dk',
+    apiKey: 'YOUR_ANDROID_API_KEY',
     appId: '1:146438217654:android:010474e888dffaceb9ab17',
     messagingSenderId: '146438217654',
     projectId: 'qafh-mad-project',
@@ -47,7 +47,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCju8i_YbPhZBSTW6ENzjk_q_f5ghRYu6s',
+    apiKey: 'YOUR_IOS_API_KEY',
     appId: '1:146438217654:ios:015a72080ee95d6db9ab17',
     messagingSenderId: '146438217654',
     projectId: 'qafh-mad-project',
@@ -56,7 +56,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyCju8i_YbPhZBSTW6ENzjk_q_f5ghRYu6s',
+    apiKey: 'YOUR_IOS_API_KEY',
     appId: '1:146438217654:ios:015a72080ee95d6db9ab17',
     messagingSenderId: '146438217654',
     projectId: 'qafh-mad-project',
@@ -65,7 +65,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyAXQf_h7DyI2D7illBOARH1Gg3XOcQxq3k',
+    apiKey: 'YOUR_WEB_API_KEY',
     appId: '1:146438217654:web:bc0aafcfa66b72b8b9ab17',
     messagingSenderId: '146438217654',
     projectId: 'qafh-mad-project',

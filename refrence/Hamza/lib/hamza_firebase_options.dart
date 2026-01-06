@@ -41,7 +41,7 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyA-YsA54cuCX24_NF3SjdYIqtkA9CDB2-k',
+    apiKey: 'YOUR_WEB_API_KEY',
     appId: '1:83659478868:web:7d8aa44936eb35151e5ac1',
     messagingSenderId: '83659478868',
     projectId: 'hawahawa-weather-app-46865',
@@ -50,7 +50,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCRTcZWRG3z-q06hPivm88TBg_SARSlI6o',
+    apiKey: 'YOUR_ANDROID_API_KEY',
     appId: '1:83659478868:android:9be4d2facdba0a231e5ac1',
     messagingSenderId: '83659478868',
     projectId: 'hawahawa-weather-app-46865',
@@ -58,7 +58,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCBHkzygwrryFWgSaDtHuX2YOncmQ4OpPU',
+    apiKey: 'YOUR_IOS_API_KEY',
     appId: '1:83659478868:ios:a0a63d7b961d91cc1e5ac1',
     messagingSenderId: '83659478868',
     projectId: 'hawahawa-weather-app-46865',
@@ -67,7 +67,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyCBHkzygwrryFWgSaDtHuX2YOncmQ4OpPU',
+    apiKey: 'YOUR_IOS_API_KEY',
     appId: '1:83659478868:ios:a0a63d7b961d91cc1e5ac1',
     messagingSenderId: '83659478868',
     projectId: 'hawahawa-weather-app-46865',
@@ -76,7 +76,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyA-YsA54cuCX24_NF3SjdYIqtkA9CDB2-k',
+    apiKey: 'YOUR_WEB_API_KEY',
     appId: '1:83659478868:web:e0b80e0ef5951a5c1e5ac1',
     messagingSenderId: '83659478868',
     projectId: 'hawahawa-weather-app-46865',
