@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "146438217654",
+    "project_id": "qafh-mad-project",
+    "storage_bucket": "qafh-mad-project.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:146438217654:android:010474e888dffaceb9ab17",
+        "android_client_info": {
+          "package_name": "com.example.hawahawa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBAV6uutMycjR7iolZFklOM3x51rDt62Dk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,178 @@
+HAWAHAWA - LIB & REFERENCES STRUCTURE
+═════════════════════════════════════
+
+lib/
+├── main.dart                          Main app entry point
+├── firebase_options.dart              Firebase configuration (Windows-disabled)
+│
+├── api/
+│   └── api_service.dart              Tomorrow.io & Nominatim API integration
+│
+├── config/
+│   └── ui_settings.dart              UI configuration constants
+│
+├── constants/
+│   ├── app_constants.dart            App-wide constants
+│   ├── colors.dart                   Color palette (dark theme)
+│   └── weather_codes.dart            WMO weather code mappings
+│
+├── models/
+│   ├── weather_model.dart            Weather data + timezone-aware formatting
+│   ├── location_model.dart           Location with coordinates
+│   ├── settings_model.dart           User preferences (temp/time/bg)
+│   └── customizer_model.dart         UI customization settings
+│
+├── providers/
+│   ├── weather_provider.dart         Weather state (Riverpod StateNotifier)
+│   ├── location_provider.dart        Location state + persistence
+│   ├── settings_provider.dart        Settings state + auto-save
+│   └── [weather_is_fresh_provider]   Fresh vs cached data flag
+│
+├── screens/
+│   ├── splash_screen.dart            Initial routing + first-launch detection
+│   ├── location_permission_screen.dart  Silent location permission request
+│   ├── startup_screen.dart           GPS/Map/Search location selection
+│   ├── weather_display_screen.dart   Main app - Live clock, weather, controls
+│   ├── pullup_forecast_menu.dart     Draggable hourly/daily forecast
+│   ├── settings_screen.dart          User preferences UI
+│   ├── help_screen.dart              Help/About screen
+│   └── location_picker_screen.dart   Map-based location selection
+│
+└── widgets/
+    └── [custom widgets - glass cards, weather metrics, etc.]
+
+
+REFERENCES (refrence/ folder)
+═════════════════════════════
+
+refrence/
+├── main.dart                   Old main implementation (backup)
+├── Fizza/                      Fizza's UI reference code
+└── Hamza/                      Hamza's UI reference code
+
+
+KEY TECHNOLOGIES
+════════════════
+
+State Management:
+  • flutter_riverpod ^2.4.5        - Reactive state management
+  • StateNotifier pattern          - Centralized state logic
+
+Persistence:
+  • shared_preferences ^2.2.2      - Local key-value storage
+  • Automatic save on settings change
+
+Location:
+  • geolocator ^10.1.0            - GPS + native OS permissions
+  • flutter_map ^6.1.0            - Interactive map widget
+  • latlong2 ^0.9.0               - Coordinate handling
+
+APIs:
+  • http ^1.1.0                   - HTTP requests
+  • Tomorrow.io Weather API       - Real-time weather (16 fields)
+  • Nominatim/OpenStreetMap       - Location search & reverse geocoding
+
+Utilities:
+  • intl ^0.17.0+                 - Date/time formatting with timezone
+  • connectivity_plus ^5.0.0      - Network status detection
+
+
+ARCHITECTURE HIGHLIGHTS
+═══════════════════════
+
+Offline-First System:
+  Tier 1: API → Success = Fresh data
+  Tier 2: Cache → Use if API fails
+  Tier 3: Placeholder → Use if no cache
+  
+Timezone System:
+  Formula: longitude / 15 = UTC offset (e.g., 74.36°E = UTC+5)
+  Storage: Double in WeatherReport + WeatherData
+  Display: Applied with user's 24h/12h preference
+  
+Permission Flow:
+  First Launch → SplashScreen detects missing flag
+  → LocationPermissionScreen (silent native dialog)
+  → Flag stored in SharedPreferences
+  → One-time only
+  
+Refresh System:
+  Manual: Top-right refresh button (500ms delay)
+  Automatic: Every 60 seconds if online
+  Fallback: Load from storage if API fails
+
+
+PUBSPEC DEPENDENCIES
+════════════════════
+
+dependencies:
+  flutter: SDK
+  flutter_riverpod: ^2.4.5
+  geolocator: ^10.1.0
+  http: ^1.1.0
+  shared_preferences: ^2.2.2
+  flutter_map: ^6.1.0
+  latlong2: ^0.9.0
+  connectivity_plus: ^5.0.0
+  intl: ^0.17.0+
+
+dev_dependencies:
+  flutter_test: SDK
+  flutter_lints: ^6.0.0
+
+assets:
+  - assets/logo/
+
+fonts:
+  - BoldPixels (assets/fonts/BoldPixels.ttf)
+
+
+IMPORTANT FILES
+═══════════════
+
+Configuration:
+  • pubspec.yaml - Project manifest
+  • analysis_options.yaml - Lint rules
+  • firebase.json - Firebase config (not used on Windows)
+
+Build Output:
+  • build/ - Compiled app (Windows x64, iOS, Android, etc.)
+  • .dart_tool/ - Dart compiler cache
+
+Documentation:
+  • README.md - Setup & run instructions
+  • ARCHITECTURE.md - Detailed architecture overview
+  • PERSISTENCE_AND_DEBUG.md - Storage & debug features
+  • lib_structure.txt - This file
+
+
+BUILD & RUN
+═══════════
+
+flutter clean          # Clear build cache
+flutter pub get        # Fetch dependencies
+flutter run -d windows # Run on Windows
+flutter run -d android # Run on Android device
+flutter build apk      # Build APK for release
+
+
+DEBUG FEATURES
+══════════════
+
+Ctrl+Delete (Global Shortcut):
+  • Clears all SharedPreferences
+  • Resets location, settings, weather cache
+  • Clears permission flag
+  • Returns to SplashScreen with reset=true
+  • Useful for testing first-launch scenarios
+
+
+CONSOLE LOGS
+════════════
+
+[ROUTING]        - Route changes & navigation
+[PERMISSION]     - Permission request events
+[WEATHER]        - API calls, cache status
+[WEATHER CACHE]  - Cache write/read operations
+[SETTINGS]       - Settings save events
+[DEBUG]          - General debug information

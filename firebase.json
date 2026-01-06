@@ -1,0 +1,28 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "hawahawa-weather-app-46865",
+          "appId": "1:146438217654:android:010474e888dffaceb9ab17",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "hawahawa-weather-app-46865",
+          "configurations": {
+            "android": "1:146438217654:android:010474e888dffaceb9ab17",
+            "ios": "1:146438217654:ios:015a72080ee95d6db9ab17",
+            "macos": "1:146438217654:ios:015a72080ee95d6db9ab17",
+            "web": "1:146438217654:web:897b8c08e01842a8b9ab17",
+            "windows": "1:146438217654:web:bc0aafcfa66b72b8b9ab17"
+          }
+        }
+      }
+    }
+  }
+}
